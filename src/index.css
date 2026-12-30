@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #040c1b;
+  --color-navy-900: #07142b;
+  --color-navy-800: #0d2144;
+  --color-electric-500: #0066ff;
+  --color-electric-400: #2980ff;
+  --color-cyan-400: #00d4ff;
+  --color-cyan-300: #5ce6ff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #040c1b;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #040c1b;
+    overflow-x: hidden;
+  }
+}
+
+/* Precision engineering grid backdrop */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 212, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 212, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-blueprint-fine {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(0, 102, 255, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(0, 212, 255, 0.16) 0%, transparent 42%),
+    linear-gradient(180deg, #040c1b 0%, #07142b 55%, #050f23 100%);
+}
+
+/* Lightweight compositor-only mechanical energy wave border for Question Boxes.
+   Static vibrant multi-color electric border + two thin transform-only light beams
+   along the top and bottom edges => silky 60fps with near-zero CPU/GPU paint. */
+@keyframes edge-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes edge-sweep-reverse {
+  0% {
+    transform: translateX(320%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.energy-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    #0066ff 0%,
+    #00d4ff 28%,
+    #6366f1 55%,
+    #10b981 78%,
+    #0066ff 100%
+  );
+  box-shadow: 0 18px 42px -22px rgba(0, 118, 255, 0.5);
+}
+
+.energy-frame::before,
+.energy-frame::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e0f9ff, #00d4ff, transparent);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.energy-frame::before {
+  top: 0;
+  animation: edge-sweep 4.5s linear infinite;
+}
+
+.energy-frame::after {
+  bottom: 0;
+  animation: edge-sweep-reverse 5.5s linear infinite;
+}
+
+.energy-frame-subtle {
+  box-shadow: 0 16px 36px -22px rgba(0, 160, 255, 0.38);
+}
+
+.energy-frame-subtle::before {
+  animation-duration: 6.5s;
+}
+
+.energy-frame-subtle::after {
+  animation-duration: 7.5s;
+}
+
+.energy-frame-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2px);
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.energy-frame-navy-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2px);
+  background: linear-gradient(160deg, #0a1b39 0%, #071329 100%);
+  color: #f8fafc;
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-reveal {
+  animation: panel-reveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Crisp KaTeX integration */
+.katex-display {
+  margin: 0.75em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.math-prose .katex {
+  font-size: 1.05em;
+  color: inherit;
+}
+
+.math-prose-light .katex {
+  color: #0f172a;
+}
+
+.math-prose-dark .katex {
+  color: #f1f5f9;
+}
+
+/* Tabular numerals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .energy-frame::before,
+  .energy-frame::after,
+  .animate-panel-reveal {
+    animation: none !important;
+  }
+  .energy-frame::before,
+  .energy-frame::after {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus accessibility */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 2px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 20, 43, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 149, 255, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.65);
+}

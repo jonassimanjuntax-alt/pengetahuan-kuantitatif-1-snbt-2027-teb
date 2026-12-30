@@ -1,0 +1,6 @@
+{
+  "name": "Pengetahuan Kuantitatif Gacor Mister Jonas 1",
+  "description": "Aplikasi latihan soal dan simulasi Try Out Pengetahuan Kuantitatif SNBT 2027 lengkap dengan pembahasan formal, cara cepat, narator suara, dan estimasi skor IRT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
